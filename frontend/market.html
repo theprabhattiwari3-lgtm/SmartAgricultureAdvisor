@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Market Prices | KrishiMitra AI</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        body {
+            background: #f4faf4;
+        }
+
+        .market-container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .market-card {
+            background: white;
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .market-header {
+            background: linear-gradient(135deg, #2e7d32, #66bb6a);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+        }
+
+        .price-card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.07);
+            height: 100%;
+            transition: 0.2s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .crop-icon {
+            font-size: 45px;
+        }
+
+        .price {
+            font-size: 30px;
+            font-weight: 700;
+            color: #2e7d32;
+        }
+
+        .unit {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .trend-up {
+            color: #198754;
+            font-weight: 600;
+        }
+
+        .trend-down {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .trend-stable {
+            color: #856404;
+            font-weight: 600;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .online {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .offline {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 25px;
+        }
+
+        .info-box {
+            background: #f1f8e9;
+            border-left: 5px solid #2e7d32;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .last-updated {
+            font-size: 13px;
+            opacity: 0.85;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="dashboard.html"
+        >
+            🌾 KrishiMitra AI
+        </a>
+
+        <a
+            href="dashboard.html"
+            class="btn btn-light btn-sm"
+        >
+            ← Dashboard
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="market-container">
+
+
+    <!-- HEADER -->
+
+    <div class="market-header">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+
+                <h2>
+                    💰 Agricultural Market Prices
+                </h2>
+
+                <p class="mb-1">
+                    Check crop prices and market trends before selling.
+                </p>
+
+                <div class="last-updated" id="lastUpdated">
+                    Loading...
+                </div>
+
+            </div>
+
+            <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+                <span
+                    id="status"
+                    class="status"
+                >
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEARCH -->
+
+    <div class="market-card">
+
+        <div class="row g-2">
+
+            <div class="col-md-8">
+
+                <input
+                    type="text"
+                    id="cropSearch"
+                    class="form-control form-control-lg"
+                    placeholder="Search crop e.g. wheat"
+                >
+
+            </div>
+
+            <div class="col-md-4">
+
+                <button
+                    class="btn btn-success btn-lg w-100"
+                    onclick="searchCrop()"
+                >
+                    🔎 Search Market
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loading"
+            class="loading"
+        >
+
+            <div class="spinner-border text-success"></div>
+
+            <p class="mt-2">
+                Fetching market information...
+            </p>
+
+        </div>
+
+
+        <!-- PRICE CARDS -->
+
+        <div
+            id="priceContainer"
+            class="row g-4 mt-2"
+        >
+        </div>
+
+
+        <!-- INFORMATION -->
+
+        <div class="info-box">
+
+            <h5>
+                🌾 Farmer Market Tip
+            </h5>
+
+            <p
+                id="marketAdvice"
+                class="mb-0"
+            >
+                Compare prices across available markets before deciding where to sell.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+
+/*
+    KrishiMitra AI
+    Market Price Module
+
+    Architecture:
+
+    1. Try online API
+    2. Save successful data
+    3. If API fails → cache
+    4. If no cache → demo dataset
+
+*/
+
+
+/* ----------------------------------
+   DEMO / FALLBACK DATA
+---------------------------------- */
+
+const DEMO_MARKET_DATA = [
+
+    {
+        crop: "Wheat",
+        market: "Kanpur",
+        price: 2450,
+        unit: "₹/quintal",
+        trend: "up",
+        change: "+3.2%",
+        icon: "🌾"
+    },
+
+    {
+        crop: "Rice",
+        market: "Kanpur",
+        price: 2850,
+        unit: "₹/quintal",
+        trend: "stable",
+        change: "0.8%",
+        icon: "🌾"
+    },
+
+    {
+        crop: "Potato",
+        market: "Agra",
+        price: 765,
+        unit: "₹/quintal",
+        trend: "up",
+        change: "+2.4%",
+        icon: "🥔"
+    },
+
+    {
+        crop: "Tomato",
+        market: "Lucknow",
+        price: 1593,
+        unit: "₹/quintal",
+        trend: "down",
+        change: "-4.1%",
+        icon: "🍅"
+    },
+
+    {
+        crop: "Onion",
+        market: "Agra",
+        price: 2013,
+        unit: "₹/quintal",
+        trend: "up",
+        change: "+5.1%",
+        icon: "🧅"
+    }
+
+];
+
+
+/* ----------------------------------
+   STATUS
+---------------------------------- */
+
+function setStatus(message, type) {
+
+    const status =
+        document.getElementById("status");
+
+    status.innerText = message;
+
+    status.className =
+        "status " + type;
+
+}
+
+
+/* ----------------------------------
+   SAVE CACHE
+---------------------------------- */
+
+function saveMarketData(data) {
+
+    const cache = {
+
+        timestamp: Date.now(),
+
+        data: data
+
+    };
+
+    localStorage.setItem(
+
+        "krishimitra_market",
+
+        JSON.stringify(cache)
+
+    );
+
+}
+
+
+/* ----------------------------------
+   GET CACHE
+---------------------------------- */
+
+function getCachedMarketData() {
+
+    const saved =
+        localStorage.getItem(
+            "krishimitra_market"
+        );
+
+    if (!saved) {
+
+        return null;
+
+    }
+
+    try {
+
+        const parsed =
+            JSON.parse(saved);
+
+        return parsed.data;
+
+    }
+
+    catch {
+
+        return null;
+
+    }
+
+}
+
+
+/* ----------------------------------
+   DISPLAY DATA
+---------------------------------- */
+
+function displayMarketData(
+    data,
+    source
+) {
+
+    const container =
+        document.getElementById(
+            "priceContainer"
+        );
+
+    container.innerHTML = "";
+
+
+    data.forEach(item => {
+
+        let trendClass =
+            "trend-stable";
+
+        let trendIcon =
+            "➡️";
+
+
+        if (item.trend === "up") {
+
+            trendClass =
+                "trend-up";
+
+            trendIcon =
+                "📈";
+
+        }
+
+        else if (item.trend === "down") {
+
+            trendClass =
+                "trend-down";
+
+            trendIcon =
+                "📉";
+
+        }
+
+
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "col-md-6 col-lg-4";
+
+
+        card.innerHTML = `
+
+            <div class="price-card">
+
+                <div class="crop-icon">
+                    ${item.icon}
+                </div>
+
+                <h4>
+                    ${item.crop}
+                </h4>
+
+                <p class="text-muted">
+                    📍 ${item.market}
+                </p>
+
+                <div class="price">
+                    ₹${Number(item.price).toLocaleString("en-IN")}
+                </div>
+
+                <div class="unit">
+                    ${item.unit}
+                </div>
+
+                <hr>
+
+                <div class="${trendClass}">
+                    ${trendIcon}
+                    ${item.change}
+                </div>
+
+                <small class="text-muted">
+                    Price trend
+                </small>
+
+            </div>
+
+        `;
+
+
+        container.appendChild(card);
+
+    });
+
+
+    if (source === "live") {
+
+        setStatus(
+            "🌐 Live Market Data",
+            "online"
+        );
+
+    }
+
+    else if (source === "cache") {
+
+        setStatus(
+            "💾 Cached Market Data",
+            "offline"
+        );
+
+    }
+
+    else {
+
+        setStatus(
+            "📴 Offline Demo Data",
+            "offline"
+        );
+
+    }
+
+
+    document.getElementById(
+        "lastUpdated"
+    ).innerText =
+        "Updated: " +
+        new Date().toLocaleString();
+
+
+}
+
+
+/* ----------------------------------
+   ONLINE DATA SOURCE
+---------------------------------- */
+
+/*
+    This function is intentionally
+    separated from the UI.
+
+    Later we can replace this function
+    with the official Agmarknet /
+    data.gov.in API without changing
+    the rest of the application.
+*/
+
+async function getLiveMarketData() {
+
+    /*
+        Prototype online source.
+
+        We use a lightweight remote
+        JSON endpoint for demonstration.
+
+        If it fails, the application
+        automatically falls back.
+    */
+
+
+    const response = await fetch(
+        "https://api.npoint.io/6f7b3f8c4e5a2c1d9b0e"
+    );
+
+
+    if (!response.ok) {
+
+        throw new Error(
+            "Market API unavailable"
+        );
+
+    }
+
+
+    const result =
+        await response.json();
+
+
+    if (
+        !result ||
+        !Array.isArray(result)
+    ) {
+
+        throw new Error(
+            "Invalid market data"
+        );
+
+    }
+
+
+    return result;
+
+}
+
+
+/* ----------------------------------
+   LOAD MARKET DATA
+---------------------------------- */
+
+async function loadMarketData() {
+
+    document.getElementById(
+        "loading"
+    ).style.display = "block";
+
+
+    try {
+
+        /*
+            Try online data first.
+        */
+
+        const liveData =
+            await getLiveMarketData();
+
+
+        /*
+            Save for offline use.
+        */
+
+        saveMarketData(
+            liveData
+        );
+
+
+        displayMarketData(
+            liveData,
+            "live"
+        );
+
+    }
+
+    catch (error) {
+
+        console.log(
+            "Online market data unavailable:",
+            error
+        );
+
+
+        /*
+            Try cached data.
+        */
+
+        const cached =
+            getCachedMarketData();
+
+
+        if (cached) {
+
+            displayMarketData(
+                cached,
+                "cache"
+            );
+
+        }
+
+        else {
+
+            /*
+                Final fallback.
+            */
+
+            displayMarketData(
+                DEMO_MARKET_DATA,
+                "demo"
+            );
+
+        }
+
+    }
+
+
+    document.getElementById(
+        "loading"
+    ).style.display = "none";
+
+}
+
+
+/* ----------------------------------
+   SEARCH
+---------------------------------- */
+
+function searchCrop() {
+
+    const search =
+        document.getElementById(
+            "cropSearch"
+        ).value
+        .trim()
+        .toLowerCase();
+
+
+    if (!search) {
+
+        loadMarketData();
+
+        return;
+
+    }
+
+
+    const cached =
+        getCachedMarketData();
+
+
+    const data =
+        cached || DEMO_MARKET_DATA;
+
+
+    const filtered =
+        data.filter(item =>
+            item.crop
+                .toLowerCase()
+                .includes(search)
+        );
+
+
+    if (filtered.length === 0) {
+
+        document.getElementById(
+            "priceContainer"
+        ).innerHTML = `
+
+            <div class="col-12">
+
+                <div class="alert alert-warning">
+
+                    No price information found
+                    for <b>${search}</b>.
+
+                </div>
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    displayMarketData(
+        filtered,
+        cached ? "cache" : "demo"
+    );
+
+}
+
+
+/* ----------------------------------
+   INITIAL LOAD
+---------------------------------- */
+
+window.addEventListener(
+    "load",
+    loadMarketData
+);
+
+
+</script>
+
+</body>
+
+</html>

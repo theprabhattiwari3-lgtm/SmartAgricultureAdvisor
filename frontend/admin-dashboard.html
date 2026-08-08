@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Dashboard | KrishiMitra AI</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <style>
+
+        body {
+            background: #f4faf4;
+        }
+
+        .sidebar {
+            min-height: calc(100vh - 56px);
+            background: #1b5e20;
+            color: white;
+            padding: 25px 15px;
+        }
+
+        .sidebar h5 {
+            margin-bottom: 25px;
+        }
+
+        .sidebar-link {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #2e7d32;
+            color: white;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            height: 100%;
+        }
+
+        .stat-icon {
+            font-size: 40px;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #2e7d32;
+        }
+
+        .admin-card {
+            background: white;
+            border-radius: 18px;
+            padding: 25px;
+            margin-top: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+        }
+
+        .system-online {
+            color: #198754;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+
+            .sidebar {
+                min-height: auto;
+            }
+
+            .main-content {
+                padding: 20px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4">
+
+        <span class="navbar-brand fw-bold">
+            🌾 KrishiMitra AI — Admin
+        </span>
+
+        <div class="d-flex align-items-center gap-3">
+
+            <span
+                class="text-white"
+                id="adminName"
+            >
+                🛡️ Administrator
+            </span>
+
+            <button
+                class="btn btn-light btn-sm"
+                onclick="logout()"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<div class="container-fluid">
+
+    <div class="row">
+
+
+        <!-- =========================
+             SIDEBAR
+        ========================= -->
+
+        <div class="col-md-3 col-lg-2 sidebar">
+
+            <h5>
+                🛡️ Administration
+            </h5>
+
+            <a
+                href="#dashboard"
+                class="sidebar-link active"
+            >
+                📊 Dashboard
+            </a>
+
+            <a
+                href="#users"
+                class="sidebar-link"
+            >
+                👥 Users
+            </a>
+
+            <a
+                href="#disease"
+                class="sidebar-link"
+            >
+                🦠 Disease Reports
+            </a>
+
+            <a
+                href="weather.html"
+                class="sidebar-link"
+            >
+                🌦️ Weather
+            </a>
+
+            <a
+                href="market.html"
+                class="sidebar-link"
+            >
+                💰 Market Prices
+            </a>
+
+            <a
+                href="#system"
+                class="sidebar-link"
+            >
+                ⚙️ System Status
+            </a>
+
+        </div>
+
+
+        <!-- =========================
+             MAIN CONTENT
+        ========================= -->
+
+        <div
+            class="col-md-9 col-lg-10 main-content"
+            id="dashboard"
+        >
+
+
+            <!-- HEADER -->
+
+            <div>
+
+                <h2>
+                    Admin Dashboard
+                </h2>
+
+                <p class="text-muted">
+                    Monitor and manage the KrishiMitra AI platform.
+                </p>
+
+            </div>
+
+
+            <!-- =========================
+                 STATISTICS
+            ========================= -->
+
+            <div class="row g-4 mt-2">
+
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            👥
+                        </div>
+
+                        <div
+                            class="stat-number"
+                            id="userCount"
+                        >
+                            1
+                        </div>
+
+                        <p class="text-muted mb-0">
+                            Registered Users
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            🦠
+                        </div>
+
+                        <div
+                            class="stat-number"
+                            id="diseaseCount"
+                        >
+                            0
+                        </div>
+
+                        <p class="text-muted mb-0">
+                            Disease Analyses
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            🌦️
+                        </div>
+
+                        <div class="stat-number">
+                            1
+                        </div>
+
+                        <p class="text-muted mb-0">
+                            Weather Service
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-sm-6 col-xl-3">
+
+                    <div class="stat-card">
+
+                        <div class="stat-icon">
+                            💰
+                        </div>
+
+                        <div class="stat-number">
+                            5
+                        </div>
+
+                        <p class="text-muted mb-0">
+                            Market Crops
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 USERS
+            ========================= -->
+
+            <div
+                class="admin-card"
+                id="users"
+            >
+
+                <h4>
+                    👥 Recent Users
+                </h4>
+
+                <hr>
+
+                <div class="table-responsive">
+
+                    <table class="table table-hover">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>ID</th>
+
+                                <th>Name</th>
+
+                                <th>Email</th>
+
+                                <th>Role</th>
+
+                                <th>Status</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+
+                                <td>1</td>
+
+                                <td>
+                                    Farmer
+                                </td>
+
+                                <td>
+                                    farmer@example.com
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-success">
+                                        Farmer
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="badge bg-success">
+                                        Active
+                                    </span>
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 DISEASE REPORTS
+            ========================= -->
+
+            <div
+                class="admin-card"
+                id="disease"
+            >
+
+                <h4>
+                    🦠 Disease Detection Activity
+                </h4>
+
+                <hr>
+
+                <div
+                    id="diseaseMessage"
+                    class="alert alert-info"
+                >
+
+                    No disease analysis records available yet.
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================
+                 SYSTEM STATUS
+            ========================= -->
+
+            <div
+                class="admin-card"
+                id="system"
+            >
+
+                <h4>
+                    ⚙️ System Status
+                </h4>
+
+                <hr>
+
+                <div class="row g-3">
+
+
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-3">
+
+                            <b>
+                                FastAPI Backend
+                            </b>
+
+                            <br>
+
+                            <span class="system-online">
+                                ● Online
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-3">
+
+                            <b>
+                                Database
+                            </b>
+
+                            <br>
+
+                            <span class="system-online">
+                                ● Connected
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-md-4">
+
+                        <div class="border rounded p-3">
+
+                            <b>
+                                Frontend
+                            </b>
+
+                            <br>
+
+                            <span class="system-online">
+                                ● Online
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+/*
+=========================================================
+ADMIN AUTHENTICATION PROTECTION
+=========================================================
+*/
+
+const loggedIn =
+    sessionStorage.getItem("loggedIn");
+
+const userRole =
+    sessionStorage.getItem("userRole");
+
+
+/*
+    Only authenticated admins
+    can access this page.
+*/
+
+if (
+    loggedIn !== "true"
+    ||
+    userRole !== "admin"
+) {
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+/*
+=========================================================
+DISPLAY ADMIN NAME
+=========================================================
+*/
+
+const storedAdminName =
+    sessionStorage.getItem("userName");
+
+
+if (storedAdminName) {
+
+    document.getElementById(
+        "adminName"
+    ).innerText =
+        "🛡️ " + storedAdminName;
+
+}
+
+
+/*
+=========================================================
+DISEASE ANALYSIS COUNT
+=========================================================
+*/
+
+const analyses =
+    localStorage.getItem(
+        "diseaseAnalysisCount"
+    );
+
+
+if (analyses) {
+
+    document.getElementById(
+        "diseaseCount"
+    ).innerText =
+        analyses;
+
+
+    document.getElementById(
+        "diseaseMessage"
+    ).innerHTML = `
+
+        <div class="alert alert-success">
+
+            ${analyses}
+            disease analysis record(s)
+            detected.
+
+        </div>
+
+    `;
+
+}
+
+
+/*
+=========================================================
+LOGOUT
+=========================================================
+*/
+
+function logout() {
+
+    sessionStorage.clear();
+
+    window.location.href =
+        "login.html";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Farmer Dashboard | KrishiMitra AI</title>
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="css/style.css"
+    >
+
+    <style>
+
+        body {
+            background: #f4faf4;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .welcome-title {
+            color: #2e7d32;
+            font-weight: 700;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.07);
+            transition: 0.2s;
+        }
+
+        .module-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .module-icon {
+            font-size: 50px;
+        }
+
+        .module-title {
+            font-weight: 700;
+            margin-top: 15px;
+        }
+
+        .status-card {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+        }
+
+        .online {
+            color: #198754;
+            font-weight: 600;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4">
+
+        <a
+            class="navbar-brand fw-bold"
+            href="dashboard.html"
+        >
+            🌾 KrishiMitra AI
+        </a>
+
+
+        <div class="d-flex align-items-center gap-3">
+
+            <span
+                class="text-white"
+                id="navbarUserName"
+            >
+                Farmer
+            </span>
+
+            <button
+                class="btn btn-light btn-sm"
+                onclick="logout()"
+            >
+                Logout
+            </button>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =========================
+     MAIN CONTENT
+========================= -->
+
+<div class="container py-5">
+
+
+    <!-- WELCOME -->
+
+    <div class="dashboard-header mb-4">
+
+        <h2 class="welcome-title">
+
+            👨‍🌾 Welcome,
+            <span id="userName">
+                Farmer
+            </span>
+
+        </h2>
+
+        <p class="text-muted mb-0">
+
+            Your smart agriculture assistant is ready to help.
+
+        </p>
+
+    </div>
+
+
+
+    <!-- =========================
+         AGRICULTURE MODULES
+    ========================= -->
+
+    <h4 class="mb-3">
+
+        🌱 Smart Agriculture Tools
+
+    </h4>
+
+
+    <div class="row g-4">
+
+
+        <!-- DISEASE DETECTION -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="module-card">
+
+                <div class="module-icon">
+                    🦠
+                </div>
+
+                <h5 class="module-title">
+                    Disease Detection
+                </h5>
+
+                <p class="text-muted">
+
+                    Upload a crop image and get an
+                    AI-based crop health analysis.
+
+                </p>
+
+                <a
+                    href="upload.html"
+                    class="btn btn-success w-100"
+                >
+                    🔍 Analyze Crop
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- WEATHER -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="module-card">
+
+                <div class="module-icon">
+                    🌦️
+                </div>
+
+                <h5 class="module-title">
+                    Weather
+                </h5>
+
+                <p class="text-muted">
+
+                    Check current weather conditions
+                    and agricultural weather information.
+
+                </p>
+
+                <a
+                    href="weather.html"
+                    class="btn btn-success w-100"
+                >
+                    🌦️ Check Weather
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- FERTILIZER -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="module-card">
+
+                <div class="module-icon">
+                    🌱
+                </div>
+
+                <h5 class="module-title">
+                    Fertilizer Advisor
+                </h5>
+
+                <p class="text-muted">
+
+                    Get fertilizer recommendations
+                    based on crop requirements.
+
+                </p>
+
+                <a
+                    href="fertilizer.html"
+                    class="btn btn-success w-100"
+                >
+                    🌱 Get Recommendation
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- MARKET -->
+
+        <div class="col-md-6 col-lg-3">
+
+            <div class="module-card">
+
+                <div class="module-icon">
+                    💰
+                </div>
+
+                <h5 class="module-title">
+                    Market Prices
+                </h5>
+
+                <p class="text-muted">
+
+                    Check crop market prices with
+                    offline fallback support.
+
+                </p>
+
+                <a
+                    href="market.html"
+                    class="btn btn-success w-100"
+                >
+                    💰 View Prices
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =========================
+         SYSTEM STATUS
+    ========================= -->
+
+    <h4 class="mt-5 mb-3">
+
+        📡 Service Status
+
+    </h4>
+
+
+    <div class="row g-4">
+
+
+        <div class="col-md-4">
+
+            <div class="status-card">
+
+                <strong>
+                    🧠 AI Disease Detection
+                </strong>
+
+                <br>
+
+                <span class="online">
+                    ● Available
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="status-card">
+
+                <strong>
+                    🌦️ Weather Service
+                </strong>
+
+                <br>
+
+                <span class="online">
+                    ● Online + Offline Fallback
+                </span>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="status-card">
+
+                <strong>
+                    💰 Market Data
+                </strong>
+
+                <br>
+
+                <span class="online">
+                    ● Live + Cached Data
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+</div>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+
+/*
+=========================================================
+FARMER LOGIN PROTECTION
+=========================================================
+*/
+
+const loggedIn =
+    sessionStorage.getItem("loggedIn");
+
+const userRole =
+    sessionStorage.getItem("userRole");
+
+
+/*
+    Only logged-in farmers are allowed
+    to access this dashboard.
+*/
+
+if (
+    loggedIn !== "true"
+    ||
+    userRole !== "farmer"
+) {
+
+    window.location.href =
+        "login.html";
+
+}
+
+
+
+/*
+=========================================================
+DISPLAY USER NAME
+=========================================================
+*/
+
+const storedUserName =
+    sessionStorage.getItem("userName");
+
+
+if (storedUserName) {
+
+    document.getElementById(
+        "userName"
+    ).innerText =
+        storedUserName;
+
+
+    document.getElementById(
+        "navbarUserName"
+    ).innerText =
+        "👨‍🌾 " + storedUserName;
+
+}
+
+
+
+/*
+=========================================================
+LOGOUT
+=========================================================
+*/
+
+function logout() {
+
+    sessionStorage.clear();
+
+    window.location.href =
+        "login.html";
+
+}
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Weather Advisor | KrishiMitra AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+
+        body {
+            background: #f4faf4;
+        }
+
+        .weather-container {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .weather-card {
+            background: white;
+            border-radius: 22px;
+            padding: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .weather-main {
+            background: linear-gradient(135deg, #2e7d32, #66bb6a);
+            color: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 25px;
+        }
+
+        .temperature {
+            font-size: 60px;
+            font-weight: 700;
+        }
+
+        .weather-icon {
+            font-size: 70px;
+        }
+
+        .weather-stat {
+            background: rgba(255,255,255,0.15);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+
+        .online {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .offline {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .advice {
+            background: #f1f8e9;
+            border-left: 5px solid #2e7d32;
+            padding: 18px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        #loading {
+            display: none;
+            text-align: center;
+            padding: 25px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-dark">
+
+    <div class="container-fluid px-4">
+
+        <a class="navbar-brand fw-bold" href="dashboard.html">
+
+            🌾 KrishiMitra AI
+
+        </a>
+
+        <a href="dashboard.html" class="btn btn-light btn-sm">
+
+            ← Dashboard
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+<div class="weather-container">
+
+    <div class="weather-card">
+
+        <div class="text-center">
+
+            <h2>🌦 Smart Weather Advisor</h2>
+
+            <p class="text-muted">
+
+                Live weather with offline fallback for low-connectivity areas.
+
+            </p>
+
+        </div>
+
+
+        <!-- SEARCH -->
+
+        <div class="row g-2 mt-4">
+
+            <div class="col-md-9">
+
+                <input
+                    type="text"
+                    id="cityInput"
+                    class="form-control form-control-lg"
+                    placeholder="Enter city e.g. Kanpur"
+                    value="Kanpur"
+                >
+
+            </div>
+
+            <div class="col-md-3">
+
+                <button
+                    class="btn btn-success btn-lg w-100"
+                    onclick="getWeather()"
+                >
+
+                    Get Weather
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- STATUS -->
+
+        <div class="text-center">
+
+            <span id="status" class="status">
+
+            </span>
+
+        </div>
+
+
+        <!-- LOADING -->
+
+        <div id="loading">
+
+            <div class="spinner-border text-success"></div>
+
+            <p class="mt-2">
+
+                Getting weather information...
+
+            </p>
+
+        </div>
+
+
+        <!-- WEATHER -->
+
+        <div id="weatherContent" style="display:none;">
+
+            <div class="weather-main">
+
+                <div class="row align-items-center">
+
+                    <div class="col-md-6">
+
+                        <h3 id="locationName">
+                            Kanpur
+                        </h3>
+
+                        <div class="temperature">
+
+                            <span id="temperature">
+                                --
+                            </span>°C
+
+                        </div>
+
+                        <p id="condition">
+                            --
+                        </p>
+
+                    </div>
+
+
+                    <div class="col-md-6 text-center">
+
+                        <div class="weather-icon" id="weatherIcon">
+
+                            🌤️
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="row g-3 mt-3">
+
+                    <div class="col-4">
+
+                        <div class="weather-stat">
+
+                            💧
+
+                            <br>
+
+                            <b id="humidity">--</b>%
+
+                            <br>
+
+                            Humidity
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-4">
+
+                        <div class="weather-stat">
+
+                            💨
+
+                            <br>
+
+                            <b id="wind">--</b> km/h
+
+                            <br>
+
+                            Wind
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-4">
+
+                        <div class="weather-stat">
+
+                            🌧️
+
+                            <br>
+
+                            <b id="rain">--</b>%
+
+                            <br>
+
+                            Rain Chance
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- FARMING ADVICE -->
+
+            <div class="advice">
+
+                <h5>🌱 Farming Advice</h5>
+
+                <p id="farmingAdvice" class="mb-0">
+
+                    --
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/*
+    KrishiMitra AI
+    Offline-first weather module
+
+    Online:
+    Open-Meteo API
+
+    Offline:
+    Browser cache
+
+    Last fallback:
+    Built-in demo data
+*/
+
+
+const DEMO_WEATHER = {
+
+    city: "Kanpur",
+
+    temperature: 31,
+
+    humidity: 68,
+
+    wind: 8,
+
+    rain: 20,
+
+    condition: "Partly Cloudy",
+
+    icon: "🌤️",
+
+    advice: "Good conditions for irrigation. Monitor rainfall before watering crops."
+
+};
+
+
+/* STATUS */
+
+function setStatus(message, type) {
+
+    const status = document.getElementById("status");
+
+    status.innerText = message;
+
+    status.className = "status " + type;
+
+}
+
+
+/* SHOW WEATHER */
+
+function showWeather(data, source) {
+
+    document.getElementById("weatherContent").style.display = "block";
+
+    document.getElementById("loading").style.display = "none";
+
+
+    document.getElementById("locationName").innerText =
+        data.city;
+
+    document.getElementById("temperature").innerText =
+        data.temperature;
+
+    document.getElementById("humidity").innerText =
+        data.humidity;
+
+    document.getElementById("wind").innerText =
+        data.wind;
+
+    document.getElementById("rain").innerText =
+        data.rain;
+
+    document.getElementById("condition").innerText =
+        data.condition;
+
+    document.getElementById("weatherIcon").innerText =
+        data.icon;
+
+    document.getElementById("farmingAdvice").innerText =
+        data.advice;
+
+
+    if (source === "live") {
+
+        setStatus("🌐 Live Weather", "online");
+
+    }
+
+    else if (source === "cache") {
+
+        setStatus("💾 Cached Weather", "offline");
+
+    }
+
+    else {
+
+        setStatus("📴 Offline Demo Data", "offline");
+
+    }
+
+}
+
+
+/* SAVE CACHE */
+
+function saveWeather(city, data) {
+
+    const cache = {
+
+        timestamp: Date.now(),
+
+        data: data
+
+    };
+
+    localStorage.setItem(
+
+        "weather_" + city.toLowerCase(),
+
+        JSON.stringify(cache)
+
+    );
+
+}
+
+
+/* GET CACHE */
+
+function getCachedWeather(city) {
+
+    const saved = localStorage.getItem(
+
+        "weather_" + city.toLowerCase()
+
+    );
+
+    if (!saved) {
+
+        return null;
+
+    }
+
+    try {
+
+        return JSON.parse(saved).data;
+
+    }
+
+    catch {
+
+        return null;
+
+    }
+
+}
+
+
+/* GET COORDINATES */
+
+async function getCoordinates(city) {
+
+    const url =
+        "https://geocoding-api.open-meteo.com/v1/search" +
+        "?name=" +
+        encodeURIComponent(city) +
+        "&count=1&language=en&format=json";
+
+
+    const response = await fetch(url);
+
+
+    if (!response.ok) {
+
+        throw new Error("Location search failed");
+
+    }
+
+
+    const result = await response.json();
+
+
+    if (!result.results || result.results.length === 0) {
+
+        throw new Error("City not found");
+
+    }
+
+
+    return result.results[0];
+
+}
+
+
+/* GET LIVE WEATHER */
+
+async function getLiveWeather(city) {
+
+    const location = await getCoordinates(city);
+
+
+    const url =
+        "https://api.open-meteo.com/v1/forecast" +
+        "?latitude=" +
+        location.latitude +
+        "&longitude=" +
+        location.longitude +
+        "&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code" +
+        "&hourly=precipitation_probability" +
+        "&timezone=auto";
+
+
+    const response = await fetch(url);
+
+
+    if (!response.ok) {
+
+        throw new Error("Weather API failed");
+
+    }
+
+
+    const result = await response.json();
+
+
+    const rain =
+        result.hourly &&
+        result.hourly.precipitation_probability
+        ? result.hourly.precipitation_probability[0]
+        : 20;
+
+
+    const code = result.current.weather_code;
+
+
+    let condition = "Clear";
+
+    let icon = "☀️";
+
+
+    if (code >= 1 && code <= 3) {
+
+        condition = "Partly Cloudy";
+
+        icon = "🌤️";
+
+    }
+
+    else if (code >= 45 && code <= 48) {
+
+        condition = "Foggy";
+
+        icon = "🌫️";
+
+    }
+
+    else if (code >= 51 && code <= 67) {
+
+        condition = "Rain";
+
+        icon = "🌧️";
+
+    }
+
+    else if (code >= 80 && code <= 82) {
+
+        condition = "Rain Showers";
+
+        icon = "🌦️";
+
+    }
+
+    else if (code >= 95) {
+
+        condition = "Thunderstorm";
+
+        icon = "⛈️";
+
+    }
+
+
+    let advice =
+        "Weather conditions look suitable for normal crop monitoring.";
+
+
+    if (rain >= 60) {
+
+        advice =
+            "High chance of rain. Avoid unnecessary irrigation and monitor drainage.";
+
+    }
+
+    else if (rain >= 30) {
+
+        advice =
+            "Moderate rain possibility. Check soil moisture before irrigation.";
+
+    }
+
+    else {
+
+        advice =
+            "Low rain probability. Irrigation may be useful depending on soil moisture.";
+
+    }
+
+
+    return {
+
+        city: location.name,
+
+        temperature:
+            Math.round(result.current.temperature_2m),
+
+        humidity:
+            Math.round(result.current.relative_humidity_2m),
+
+        wind:
+            Math.round(result.current.wind_speed_10m),
+
+        rain:
+            rain,
+
+        condition:
+            condition,
+
+        icon:
+            icon,
+
+        advice:
+            advice
+
+    };
+
+}
+
+
+/* MAIN WEATHER FUNCTION */
+
+async function getWeather() {
+
+    const city =
+        document.getElementById("cityInput").value.trim();
+
+
+    if (!city) {
+
+        alert("Please enter a city.");
+
+        return;
+
+    }
+
+
+    document.getElementById("loading").style.display = "block";
+
+    document.getElementById("weatherContent").style.display = "none";
+
+
+    try {
+
+        /*
+            Try live API first.
+        */
+
+        const liveData =
+            await getLiveWeather(city);
+
+
+        /*
+            Save successful result.
+        */
+
+        saveWeather(city, liveData);
+
+
+        showWeather(liveData, "live");
+
+
+    }
+
+    catch (error) {
+
+        console.log(
+            "Live weather unavailable:",
+            error
+        );
+
+
+        /*
+            Try cached data.
+        */
+
+        const cached =
+            getCachedWeather(city);
+
+
+        if (cached) {
+
+            showWeather(cached, "cache");
+
+        }
+
+        else {
+
+            /*
+                Last fallback.
+            */
+
+            const demo = {
+
+                ...DEMO_WEATHER,
+
+                city: city
+
+            };
+
+
+            showWeather(
+                demo,
+                "demo"
+            );
+
+        }
+
+    }
+
+}
+
+
+/*
+    Automatically load weather
+    when page opens.
+*/
+
+window.addEventListener(
+    "load",
+    getWeather
+);
+
+</script>
+
+</body>
+
+</html>

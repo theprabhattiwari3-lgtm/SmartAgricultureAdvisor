@@ -1,0 +1,264 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#f5f7f4;
+    color:#333;
+}
+
+/* Navbar */
+
+.navbar{
+    background:#2E7D32 !important;
+}
+
+.navbar-brand{
+    font-size:28px;
+    font-weight:700;
+}
+
+.nav-link{
+    color:white !important;
+    margin-left:15px;
+}
+
+/* Hero */
+
+.hero{
+
+    min-height:90vh;
+
+    display:flex;
+
+    align-items:center;
+
+    background:linear-gradient(135deg,#e8f5e9,#ffffff);
+
+}
+
+.hero h1{
+
+    font-size:52px;
+
+    font-weight:700;
+
+    color:#1B5E20;
+
+}
+
+.hero p{
+
+    font-size:20px;
+
+    margin:20px 0;
+
+    color:#555;
+
+}
+
+.hero img{
+
+    border-radius:20px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.2);
+
+}
+
+/* Buttons */
+
+.btn-success{
+
+    background:#2E7D32;
+
+    border:none;
+
+}
+
+.btn-success:hover{
+
+    background:#1B5E20;
+
+}
+
+/* Feature Cards */
+
+.feature-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:30px;
+
+    margin-top:30px;
+
+    text-align:center;
+
+    transition:.3s;
+
+    box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.feature-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.feature-card h4{
+
+    margin-top:20px;
+
+    color:#2E7D32;
+
+}
+
+.feature-card p{
+
+    color:#666;
+
+}
+
+.feature-card{
+
+    font-size:50px;
+
+}
+
+/* Login */
+
+.login-box{
+
+    width:420px;
+
+    margin:70px auto;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:20px;
+
+    box-shadow:0 10px 35px rgba(0,0,0,.12);
+
+}
+
+.login-box h2{
+
+    text-align:center;
+
+    color:#2E7D32;
+
+    margin-bottom:30px;
+
+}
+
+.form-control{
+
+    margin-bottom:15px;
+
+    border-radius:12px;
+
+    padding:12px;
+
+}
+
+.btn{
+
+    border-radius:12px;
+
+}
+
+/* Dashboard */
+
+.dashboard{
+
+    padding:40px;
+
+}
+
+.card-box{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    text-align:center;
+
+    box-shadow:0 10px 20px rgba(0,0,0,.1);
+
+    transition:.3s;
+
+}
+
+.card-box:hover{
+
+    transform:scale(1.05);
+
+}
+
+.card-box h3{
+
+    color:#2E7D32;
+
+    margin-top:15px;
+
+}
+
+/* Footer */
+
+footer{
+
+    margin-top:70px;
+
+    padding:20px;
+
+    background:#2E7D32;
+
+    color:white;
+
+    text-align:center;
+
+}
+
+/* Mobile */
+
+@media(max-width:768px){
+
+.hero{
+
+text-align:center;
+
+padding:40px 20px;
+
+}
+
+.hero h1{
+
+font-size:38px;
+
+}
+
+.hero img{
+
+margin-top:30px;
+
+}
+
+.login-box{
+
+width:95%;
+
+}
+
+}
